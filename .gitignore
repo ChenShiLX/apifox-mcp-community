@@ -1,0 +1,85 @@
+# ===== 全局忽略：编译产物 =====
+__pycache__/
+*.py[cod]
+*.pyo
+*$py.class
+*.egg-info/
+*.egg
+dist/
+build/
+.eggs/
+
+# ===== 全局忽略：虚拟环境 =====
+.venv/
+venv/
+env/
+ENV/
+.venv*
+
+# ===== 全局忽略：测试缓存 =====
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+coverage.xml
+*.cover
+
+# ===== 全局忽略：本地配置 / 调试 =====
+.apifox/
+.claude/
+.traces/
+http_api_real_request/
+
+# ===== 全局忽略：OpenAPI 临时导出 =====
+apifox_openapi_*.json
+apifox_openapi_*.yaml
+apifox_openapi_*.yml
+
+# ===== 全局忽略：环境变量 & 密钥 =====
+.env
+.env.*
+!.env.example
+
+# ===== 全局忽略：IDE / 编辑器 =====
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.pydevproject
+.settings/
+
+# ===== 全局忽略：操作系统 =====
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+
+# ===== 全局忽略：Jupyter / 日志 =====
+.ipynb_checkpoints/
+*.ipynb
+*.log
+logs/
+
+# ==========================================
+# 根目录：仅追踪 README.md、docs/、apifox-mcp-3.0/
+# ==========================================
+/*
+!/.gitignore
+!/README.md
+!/docs/
+/docs/*
+!/docs/modes/
+!/apifox-mcp-3.0/
+
+# ==========================================
+# apifox-mcp-3.0/：仅追踪 apifox_mcp/（源代码）
+# ==========================================
+/apifox-mcp-3.0/*
+!/apifox-mcp-3.0/apifox_mcp/
