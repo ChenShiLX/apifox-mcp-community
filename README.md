@@ -80,8 +80,8 @@ python -m venv .venv
 
 ## ⚙️ 配置文件
 
-> 实际使用时请删除 JSON 中的注释。
-
+> - 实际使用时请删除 JSON 中的注释。
+> - 实测可在Claude code以及Trae中正常使用，若其他Code Agent中启动失败请让Ai改为兼容的格式。
 ```jsonc
 {
   "mcpServers": {
@@ -99,7 +99,7 @@ python -m venv .venv
         "APIFOX_MCP_TOOL_TIMEOUT": "10.0", // 工具超时时间，防止mcp内部问题无法返回阻塞对话
         "APIFOX_HTTP_TIMEOUT": "30.0",
         "APIFOX_MAX_RETRIES": "2",
-        "APIFOX_AI_BRANCH": "test_branch" // Ai-branch名称，为空则默认不开启，编辑直接在main分支进行
+        "APIFOX_AI_BRANCH": "" // Ai-branch名称，为空则默认不开启，编辑直接在main分支进行
         // 实际使用时请删除以上注释
       }
     }

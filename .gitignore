@@ -73,6 +73,7 @@ logs/
 /*
 !/.gitignore
 !/README.md
+!/LICENSE
 !/docs/
 /docs/*
 !/docs/modes/

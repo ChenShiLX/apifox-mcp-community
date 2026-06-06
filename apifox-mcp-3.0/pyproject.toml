@@ -1,12 +1,12 @@
 [project]
-name = "apifox-mcp-3"
+name = "apifox-mcp-community"
 version = "3.0.0"
 description = "Apifox MCP Server v3 — 基于 MCP 协议的 Apifox API 管理工具，支持动态工具注册"
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
 authors = [
-    { name = "Apifox MCP Contributors" }
+    { name = "ChenShi" }
 ]
 keywords = ["mcp", "apifox", "api", "model-context-protocol"]
 classifiers = [
