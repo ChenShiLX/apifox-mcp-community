@@ -76,6 +76,7 @@ logs/
 !/docs/
 /docs/*
 !/docs/modes/
+!/docs/images/
 !/apifox-mcp-3.0/
 
 # ==========================================
@@ -83,3 +84,4 @@ logs/
 # ==========================================
 /apifox-mcp-3.0/*
 !/apifox-mcp-3.0/apifox_mcp/
+!/apifox-mcp-3.0/pyproject.toml
