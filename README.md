@@ -25,12 +25,7 @@
 ## 📑 目录
 
 - [📑 目录](#-目录)
-- [📦 安装步骤](#-安装步骤)
-  - [1. 环境要求](#1-环境要求)
-  - [2. 克隆项目](#2-克隆项目)
-  - [3. 创建虚拟环境](#3-创建虚拟环境)
-  - [4. 安装依赖](#4-安装依赖)
-  - [5. 配置环境变量](#5-配置环境变量)
+- [📦 安装](#-安装)
 - [⚙️ 配置文件](#️-配置文件)
 - [🔑 获取认证 Token](#-获取认证-token)
 - [🆔 获取项目 ID](#-获取项目-id)
@@ -42,39 +37,15 @@
 
 ---
 
-## 📦 安装步骤
+## 📦 安装
 
-### 1. 环境要求
-
-- Python **3.11+**
-- Git
-
-### 2. 克隆项目
+**要求**：Python 3.11+
 
 ```bash
-git clone https://github.com/{your-username}/apifox-mcp-community.git
-cd apifox-mcp-community
+pip install apifox-mcp-community
 ```
 
-### 3. 创建虚拟环境
-
-```bash
-python -m venv .venv
-```
-
-### 4. 安装依赖
-
-```bash
-# Windows
-.venv\Scripts\pip install -e apifox-mcp-3.0
-
-# macOS / Linux
-.venv/bin/pip install -e apifox-mcp-3.0
-```
-
-### 5. 配置环境变量
-
-在 MCP 客户端配置文件中填入你的 Apifox 认证信息，具体配置参考 [下方配置文件](#-配置文件)。
+安装后在 MCP 客户端中填入 [下方配置](#️-配置文件)。
 
 ---
 
@@ -86,9 +57,8 @@ python -m venv .venv
 {
   "mcpServers": {
     "apifox_mcp_community": {
-      "command": "{下载位置}/ApiFox_MCP/.venv/Scripts/python.exe",
+      "command": "python",
       "args": ["-m", "apifox_mcp.main"],
-      "cwd": "{下载位置}/ApiFox_MCP/apifox-mcp-3.0",
       "env": {
         "APIFOX_TOKEN": "你的token",
         "APIFOX_PROJECT_ID": "你的项目id",
