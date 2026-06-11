@@ -103,19 +103,53 @@ def register_test_case_tools(mcp, container) -> list[ToolMeta]:
         """创建测试用例。
 
         Args:
-            body: 测试用例数据（dict），字段:
+            body: 测试用例数据（dict），常用字段:
                 - name (str): 用例名称（必填）
                 - apiDetailId (int): 关联的接口 ID（必填，通过 list_http_apis 获取）
                 - categoryId (int): 分类 ID（必填，可通过 list_test_case_categories 获取）
-                - parameters (dict): 请求参数（path/query/cookie/header）
-                - commonParameters (dict): 公共参数
-                - requestBody (dict): 请求体定义
-                - priority (str): 优先级
-                - steps (list): 测试步骤
-                - preProcessors (list): 前置操作（如前置脚本、数据库操作）
-                    格式: [{"type": "delay", "data": 1111, "defaultEnable": false, "enable": true, "executionTiming": "prerequest"}]
-                - postProcessors (list): 后置操作（如断言、提取变量、后置脚本）
-                    格式: [{"type": "delay", "data": 1111, "defaultEnable": false, "enable": true}]
+                - type (str): 固定值 "TEST_CASE"，不传则 API 自动设置
+                - path (str): 接口路径，如 "/api/v1/users/{id}"。不传则自动从 apiDetailId 关联的接口获取
+                - responseId (str): 响应组件 ID 字符串，关联接口的某个响应定义（通过 list_responses 获取）。
+                    不传则自动绑定接口的第一个 200 响应组件
+                    Apifox会自动校验实际response是否与对应响应组件定义一致并写入报告
+                - visibility (str): 可见性，默认 "INHERITED"
+                - tagIds (list): 标签 ID 数组
+                - securityScheme (dict): 安全方案，如 {"scopes": {}}
+                - commonParameters (dict): 公共参数，格式 {"query":[],"body":[],"header":[],"cookie":[]}
+
+                - parameters (dict): 请求参数，包含 4 个可选键，每个键下为参数对象数组。参数对象格式:
+                    {"id": "唯一标识", "name": "参数名", "value": "值",
+                     "type": "string|integer|number|boolean",
+                     "description": "描述", "enable": true/false,
+                     "isDelete": false, "relatedName": "参数名"}
+                    - parameters.path (list): 路径参数列表，如 [{"id":"id#0","name":"id","value":"1","type":"integer",...}]
+                    - parameters.query (list): Query 参数列表，格式同上
+                    - parameters.header (list): Header 参数列表，格式同上
+                    - parameters.cookie (list): Cookie 参数列表，格式同上
+
+                - requestBody (dict): 请求体定义，结构:
+                    {"parameters": [], "type": "application/json",
+                     "data": "{\\"key\\": \\"value\\"}",  // 注意: data 是 JSON 字符串，不是对象
+                     "generateMode": "normal"}
+
+                - preProcessors (list): 前置操作。前置脚本格式:
+                    [{"type":"script","data":{"content":"脚本内容"},"enable":true}]
+                    分隔线格式:
+                    [{"type":"placeholder","renderType":"dynamicValueDivider","defaultEnable":false,"enable":false}]
+
+                - postProcessors (list): 后置操作。断言格式:
+                    [{"type":"assertion","data":{"statements":[{"target":"response.status","comparison":"equals","expect":"200"}]},"enable":true}]
+
+                - auth (dict): 鉴权配置，如 {} 或 {"type":"bearer","props":{}}
+                - advancedSettings (dict): 高级设置，如:
+                    {"isDefaultUrlEncoding":1,"disabledSystemHeaders":{},"SSLValidate":false,"followRedirects":true,"enableJsonc":false}
+
+                - inheritPreProcessors (dict): 继承的前置处理器，默认 {}
+                - inheritPostProcessors (dict): 继承的后置处理器，默认 {}
+                - inheritPreProcessorsSnapshot (list): 继承前置处理器快照，默认 []
+                - inheritPostProcessorsSnapshot (list): 继承后置处理器快照，默认 []
+
+                - testSuiteId (int): 测试套件 ID，默认 0
 
         Returns:
             成功: {"success": true, "data": {"id": 1, "name": "新用例", ...}}
@@ -123,10 +157,13 @@ def register_test_case_tools(mcp, container) -> list[ToolMeta]:
 
         See Also:
             list_http_apis — 获取要测试的接口 ID (apiDetailId)
+            list_responses — 获取响应组件 ID (responseId)
+            list_test_case_categories — 获取分类 ID (categoryId)
             list_test_cases — 查看已有用例
-            list_test_case_categories — 获取分类 ID
         """
         # 必填字段校验
+        if "name" not in body:
+            return fail("缺少必填字段: name（用例名称）")
         if "apiDetailId" not in body:
             return fail("缺少必填字段: apiDetailId（关联的接口 ID）")
         if "categoryId" not in body:
