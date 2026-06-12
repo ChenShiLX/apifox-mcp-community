@@ -185,7 +185,10 @@ def register_test_case_tools(mcp, container) -> list[ToolMeta]:
         Args:
             test_case_id: 测试用例 ID（必填）。可通过 list_test_cases 获取
             body: 更新数据（dict），只传需要修改的字段。
-                清空字段: 字符串传 ""，数组传 []；null 会被忽略
+                常用字段同 create_test_case（name/apiDetailId/categoryId/parameters/requestBody/
+                preProcessors/postProcessors 等）。
+                清空字段: 字符串传 ""，数组传 []；null 会被忽略。
+                - postProcessors: 支持 Postman 风格 statements 断言（自动转换为 Apifox 内部格式）。
 
         Returns:
             成功: {"success": true, "data": {"id": 1, "name": "修改后", ...}}

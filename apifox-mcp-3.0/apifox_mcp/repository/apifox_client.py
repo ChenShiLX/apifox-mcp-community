@@ -376,3 +376,29 @@ class ApifoxClient:
             "delete_environment",
             path_params={"environment_id": environment_id},
         )
+
+    def download_json_url(self, url: str, timeout: float = 30.0) -> Result[dict[str, Any]]:
+        """从 URL 下载 JSON 内容。
+
+        用于 CDN 签名 URL 等场景（不走 Apifox API 认证），
+        直接 HTTP GET 下载并解析 JSON。
+
+        Args:
+            url: 要下载的资源的完整 URL
+            timeout: 超时时间（秒），默认 30
+
+        Returns:
+            Result.ok(data) 或 Result.fail(error)
+        """
+        import httpx
+        try:
+            with httpx.Client(timeout=timeout) as client:
+                resp = client.get(url)
+                resp.raise_for_status()
+                return Result.ok(resp.json())
+        except httpx.HTTPStatusError as e:
+            return Result.fail(f"下载报告失败 (HTTP {e.response.status_code}): {e}")
+        except httpx.TimeoutException:
+            return Result.fail(f"下载报告超时 ({timeout}s)")
+        except Exception as e:
+            return Result.fail(f"下载报告失败: {e}")

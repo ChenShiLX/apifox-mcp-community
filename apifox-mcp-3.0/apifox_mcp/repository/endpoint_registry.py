@@ -509,7 +509,7 @@ ENDPOINTS: dict[str, EndpointDefinition] = {
     ),
 
     # ──────────────────────────────────────────────────────
-    # 测试报告 (test_report, Layer 2) — 2 个
+    # 测试报告 (test_report, Layer 2) — 3 个
     # ──────────────────────────────────────────────────────
     "list_test_reports": EndpointDefinition(
         id="deed9dbc78829654",
@@ -526,6 +526,14 @@ ENDPOINTS: dict[str, EndpointDefinition] = {
         description="获取测试报告详情",
         domain="test_report",
         path_params=["project_id", "test_report_id"],
+    ),
+    "get_test_report_detail_url": EndpointDefinition(
+        id="e1f2a3b4c5d6e7f8",
+        method="GET",
+        path="/api/v1/projects/{project_id}/api-test-report-details/{runner_id}/{runner_id}",
+        description="获取测试报告详细数据的签名下载 URL（两步流程第 1 步：返回 CDN 签名 URL）",
+        domain="test_report",
+        path_params=["project_id", "runner_id"],
     ),
 
     # ──────────────────────────────────────────────────────
@@ -788,6 +796,7 @@ DOMAIN_ENDPOINTS: dict[str, list[str]] = {
     "test_report": [
         "list_test_reports",
         "get_test_report_detail",
+        "get_test_report_detail_url",
     ],
     "import_export": [
         "import_openapi",
